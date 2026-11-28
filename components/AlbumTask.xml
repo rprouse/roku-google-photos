@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Downloads a Google Photos shared-album page and extracts the photo list. -->
+<component name="AlbumTask" extends="Task">
+    <interface>
+        <field id="albumUrl" type="string" />
+        <!-- Array of { url, width, height } in album order. -->
+        <field id="photos" type="array" />
+        <field id="error" type="string" />
+        <field id="done" type="boolean" alwaysNotify="true" />
+    </interface>
+    <script type="text/brightscript" uri="AlbumTask.brs" />
+</component>

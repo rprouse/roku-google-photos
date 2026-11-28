@@ -1,0 +1,11 @@
+{
+  "name": "roku-album-screensaver",
+  "private": true,
+  "scripts": {
+    "build": "bsc",
+    "check": "bsc --createPackage=false"
+  },
+  "devDependencies": {
+    "brighterscript": "0.73.8"
+  }
+}

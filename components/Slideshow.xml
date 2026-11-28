@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- The screensaver: cross-fades between photos from the shared album. -->
+<component name="Slideshow" extends="Scene">
+    <interface>
+        <field id="settings" type="assocarray" onChange="onSettings" />
+        <field id="savedSettings" type="assocarray" />
+    </interface>
+    <script type="text/brightscript" uri="Slideshow.brs" />
+    <script type="text/brightscript" uri="ImageUrl.brs" />
+    <children>
+        <Rectangle width="1920" height="1080" color="0x000000FF" />
+        <!-- Two posters: one visible, the other preloading the next photo. -->
+        <Poster id="posterA" width="1920" height="1080" loadWidth="1920" loadHeight="1080" opacity="0" />
+        <Poster id="posterB" width="1920" height="1080" loadWidth="1920" loadHeight="1080" opacity="0" />
+        <Label id="message" width="1200" height="240" wrap="true" horizAlign="center" vertAlign="center"
+            color="0x808080FF" visible="false" />
+        <Timer id="slideTimer" repeat="false" />
+        <Timer id="retryTimer" duration="60" repeat="false" />
+        <Animation id="fade" duration="1.0" easeFunction="linear">
+            <FloatFieldInterpolator id="fadeOut" key="[0.0, 1.0]" keyValue="[1.0, 0.0]" />
+            <FloatFieldInterpolator id="fadeIn" key="[0.0, 1.0]" keyValue="[0.0, 1.0]" />
+        </Animation>
+    </children>
+</component>

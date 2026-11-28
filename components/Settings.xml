@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Settings screen, shown from "Change screensaver settings". -->
+<component name="Settings" extends="Scene">
+    <interface>
+        <field id="settings" type="assocarray" onChange="onSettings" />
+        <!-- Main thread writes this to the registry whenever it is set. -->
+        <field id="savedSettings" type="assocarray" alwaysNotify="true" />
+    </interface>
+    <script type="text/brightscript" uri="Settings.brs" />
+    <children>
+        <Rectangle width="1920" height="1080" color="0x15181CFF" />
+        <Label text="Album Screensaver" translation="[160,110]" font="font:LargeBoldSystemFont" color="0xFFFFFFFF" />
+        <Label text="Shows photos from a shared Google Photos album." translation="[160,180]" color="0xA0A0A0FF" />
+        <LabelList id="menu" translation="[160,280]" itemSize="[1600,80]" vertFocusAnimationStyle="floatingFocus">
+            <ContentNode role="content">
+                <ContentNode title="Album link" />
+                <ContentNode title="Display time" />
+                <ContentNode title="Order" />
+                <ContentNode title="Check album" />
+            </ContentNode>
+        </LabelList>
+        <Label id="status" translation="[160,660]" width="1600" wrap="true" color="0xE0E0E0FF" />
+        <Label translation="[160,880]" width="1600" wrap="true" color="0x808080FF"
+            font="font:SmallSystemFont"
+            text="To get a link: in Google Photos open the album, choose Share, then Create link. Tip: the Roku mobile app's keyboard lets you paste the link instead of typing it." />
+    </children>
+</component>
