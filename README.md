@@ -37,6 +37,7 @@ python tools/roku.py install        # build and sideload
 python tools/roku.py screenshot     # screenshot (only while the dev app is running)
 python tools/roku.py keys Down Select   # remote keys via ECP (needs Network access = Permissive)
 python tools/console.py 120         # stream debug consoles (8085 settings, 8087 screensaver)
+python tools/make_icons.py          # regenerate images/ icons (needs Pillow)
 ```
 
 `tools/ambient_test.py` is an experiment with the Google Photos Ambient API (OAuth device flow works; the API itself returns 403 without partner program access).
