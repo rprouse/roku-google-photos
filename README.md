@@ -51,3 +51,7 @@ python tools/console.py 120         # stream debug consoles (8085 settings, 8087
 | `components/Slideshow.*` | The screensaver |
 | `components/Settings.*` | The settings screen |
 | `components/ImageUrl.brs` | Display mode and image sizing rules |
+
+## License
+
+[MIT](LICENSE)

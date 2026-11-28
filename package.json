@@ -1,6 +1,7 @@
 {
   "name": "roku-album-screensaver",
   "private": true,
+  "license": "MIT",
   "scripts": {
     "build": "bsc",
     "check": "bsc --createPackage=false"
