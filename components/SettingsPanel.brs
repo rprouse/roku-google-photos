@@ -4,8 +4,17 @@ sub init()
     m.items = m.menu.content
     m.durations = [5, 10, 15, 30, 60, 120, 300]
     m.s = invalid
+    m.dlg = invalid
     m.menu.ObserveField("itemSelected", "onItemSelected")
-    m.menu.SetFocus(true)
+end sub
+
+sub onActive()
+    if m.top.active then m.menu.SetFocus(true)
+end sub
+
+sub showDialog(dlg as object)
+    m.dlg = dlg
+    m.top.GetScene().dialog = dlg
 end sub
 
 sub onSettings()
@@ -74,11 +83,11 @@ sub showLinkKeyboard()
     dlg.buttons = ["OK", "Cancel"]
     dlg.ObserveField("buttonSelected", "onLinkButton")
     dlg.ObserveField("wasClosed", "onDialogClosed")
-    m.top.dialog = dlg
+    showDialog(dlg)
 end sub
 
 sub onLinkButton()
-    dlg = m.top.dialog
+    dlg = m.dlg
     if dlg.buttonSelected = 0
         m.s.albumUrl = normalizeLink(dlg.text)
         save()
@@ -109,11 +118,11 @@ sub showDurationDialog()
     dlg.buttons = labels
     dlg.ObserveField("buttonSelected", "onDurationButton")
     dlg.ObserveField("wasClosed", "onDialogClosed")
-    m.top.dialog = dlg
+    showDialog(dlg)
 end sub
 
 sub onDurationButton()
-    dlg = m.top.dialog
+    dlg = m.dlg
     m.s.displaySeconds = m.durations[dlg.buttonSelected]
     save()
     dlg.close = true

@@ -1,9 +1,16 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<!-- The screensaver: cross-fades between photos from the shared album. -->
-<component name="Slideshow" extends="Scene">
+<!--
+  Cross-fading photo slideshow from a shared album. Used by the screensaver
+  (no input) and the app (left/right = previous/next, play = pause/resume
+  when it has focus).
+-->
+<component name="Slideshow" extends="Group">
     <interface>
+        <!-- { albumUrl, displaySeconds, shuffle }; setting it restarts the slideshow. -->
         <field id="settings" type="assocarray" onChange="onSettings" />
-        <field id="savedSettings" type="assocarray" />
+        <field id="paused" type="boolean" onChange="onPausedChanged" />
+        <field id="noAlbumMessage" type="string"
+            value="No photo album selected.&#10;Go to Settings &gt; Theme &gt; Screensavers, select Album Screensaver, then Change screensaver settings." />
     </interface>
     <script type="text/brightscript" uri="Slideshow.brs" />
     <script type="text/brightscript" uri="ImageUrl.brs" />
@@ -14,6 +21,12 @@
         <Poster id="posterB" width="1920" height="1080" loadWidth="1920" loadHeight="1080" opacity="0" />
         <Label id="message" width="1200" height="240" wrap="true" horizAlign="center" vertAlign="center"
             color="0x808080FF" visible="false" />
+        <!-- Pause indicator, lower right. -->
+        <Group id="pauseIcon" visible="false" translation="[1792,952]">
+            <Rectangle width="80" height="80" color="0x00000080" />
+            <Rectangle translation="[24,20]" width="12" height="40" color="0xFFFFFFE6" />
+            <Rectangle translation="[44,20]" width="12" height="40" color="0xFFFFFFE6" />
+        </Group>
         <Timer id="slideTimer" repeat="false" />
         <Timer id="retryTimer" duration="60" repeat="false" />
         <Animation id="fade" duration="1.0" easeFunction="linear">

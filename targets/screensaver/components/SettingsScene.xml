@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Screensaver settings scene, shown from "Change screensaver settings". -->
+<component name="SettingsScene" extends="Scene">
+    <interface>
+        <field id="settings" type="assocarray" alias="panel.settings" />
+        <field id="savedSettings" type="assocarray" alias="panel.savedSettings" />
+    </interface>
+    <script type="text/brightscript">
+        <![CDATA[
+        sub init()
+            m.top.FindNode("panel").active = true
+        end sub
+        ]]>
+    </script>
+    <children>
+        <SettingsPanel id="panel" />
+    </children>
+</component>

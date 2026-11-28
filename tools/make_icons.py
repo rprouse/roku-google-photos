@@ -1,20 +1,22 @@
-"""Generate the Roku app icons in images/ (requires Pillow).
+"""Generate the Roku icons (and the app splash screen) for each target (requires Pillow).
 
   python tools/make_icons.py
 
 Roku shows only the icon in the screensaver grid, so the name is drawn into it.
-Sizes from the manifest reference: FHD 540x405, HD 290x218.
+Sizes from the manifest reference: FHD 540x405, HD 290x218, splash 1920x1080.
 """
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "images"
 SS = 4  # supersampling factor for smooth edges
 
 W, H = 540, 405  # design canvas (FHD); other sizes are downscaled
-TITLE = ["Album", "Screensaver"]
+TARGETS = {
+    "screensaver": ["Album", "Screensaver"],
+    "app": ["Album", "Slideshow"],
+}
 
 BG_TOP = (28, 38, 74)
 BG_BOTTOM = (64, 36, 94)
@@ -97,7 +99,7 @@ def paste_rotated(base, card, angle, center):
     base.alpha_composite(rot, (int(cx - rot.width / 2), int(cy - rot.height / 2)))
 
 
-def render():
+def render(title):
     s = SS
     img = gradient(W * s, H * s).convert("RGBA")
     # back card (portrait-ish, tilted left) and front card (landscape, tilted right)
@@ -110,19 +112,36 @@ def render():
     f1 = font(46 * s, bold=True)
     f2 = font(40 * s)
     y = H * s * 0.70
-    for text, f in ((TITLE[0], f1), (TITLE[1], f2)):
+    for text, f in ((title[0], f1), (title[1], f2)):
         tw = d.textlength(text, font=f)
         d.text(((W * s - tw) / 2, y), text, font=f, fill=(255, 255, 255, 255))
         y += f.size * 1.08
     return img.convert("RGB")
 
 
+def splash(icon):
+    """Icon art centered on a full-screen background matching its gradient."""
+    img = gradient(1920 // 4, 1080 // 4).resize((1920, 1080), Image.BICUBIC)
+    art = icon.resize((W * 2, H * 2), Image.LANCZOS)
+    # Blend the icon's edges into the background by matching its gradient band.
+    band = gradient(1920 // 4, H * 2 // 4).resize((1920, H * 2), Image.BICUBIC)
+    top = (1080 - H * 2) // 2
+    img.paste(band, (0, top))
+    img.paste(art, ((1920 - W * 2) // 2, top))
+    return img
+
+
 def main():
-    OUT.mkdir(exist_ok=True)
-    big = render()
-    for name, size in (("icon_fhd.png", (540, 405)), ("icon_hd.png", (290, 218))):
-        big.resize(size, Image.LANCZOS).save(OUT / name, optimize=True)
-        print(OUT / name)
+    for target, title in TARGETS.items():
+        out = ROOT / "targets" / target / "images"
+        out.mkdir(parents=True, exist_ok=True)
+        big = render(title)
+        for name, size in (("icon_fhd.png", (540, 405)), ("icon_hd.png", (290, 218))):
+            big.resize(size, Image.LANCZOS).save(out / name, optimize=True)
+            print(out / name)
+        if target == "app":
+            splash(big).save(out / "splash_fhd.png", optimize=True)
+            print(out / "splash_fhd.png")
 
 
 if __name__ == "__main__":

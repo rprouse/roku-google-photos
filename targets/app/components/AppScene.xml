@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+  App scene: interactive slideshow, with the settings panel on the * (options) key.
+  Left/right = previous/next, play/pause = pause/resume, back = exit.
+-->
+<component name="AppScene" extends="Scene">
+    <interface>
+        <field id="settings" type="assocarray" onChange="onSettings" />
+        <field id="savedSettings" type="assocarray" />
+    </interface>
+    <script type="text/brightscript" uri="AppScene.brs" />
+    <children>
+        <!-- Never plays; disableScreenSaver keeps the Roku screensaver from covering the photos. -->
+        <Video id="keepAwake" visible="false" width="0" height="0" disableScreenSaver="true" />
+        <Slideshow id="slideshow" />
+        <SettingsPanel id="settingsPanel" visible="false" heading="Album Slideshow"
+            hint="Press Back to return to the slideshow. In the slideshow: left/right for previous/next, play/pause to pause, * for settings." />
+    </children>
+</component>

@@ -1,15 +1,19 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<!-- Settings screen, shown from "Change screensaver settings". -->
-<component name="Settings" extends="Scene">
+<!-- Full-screen settings panel, shared by the screensaver settings and the app. -->
+<component name="SettingsPanel" extends="Group">
     <interface>
         <field id="settings" type="assocarray" onChange="onSettings" />
-        <!-- Main thread writes this to the registry whenever it is set. -->
+        <!-- Set whenever the user changes a setting; the main thread saves it. -->
         <field id="savedSettings" type="assocarray" alwaysNotify="true" />
+        <!-- Set true to give the menu focus. -->
+        <field id="active" type="boolean" onChange="onActive" />
+        <field id="hint" type="string" alias="hint.text" />
+        <field id="heading" type="string" alias="title.text" />
     </interface>
-    <script type="text/brightscript" uri="Settings.brs" />
+    <script type="text/brightscript" uri="SettingsPanel.brs" />
     <children>
         <Rectangle width="1920" height="1080" color="0x15181CFF" />
-        <Label text="Album Screensaver" translation="[160,110]" font="font:LargeBoldSystemFont" color="0xFFFFFFFF" />
+        <Label text="Album Screensaver" id="title" translation="[160,110]" font="font:LargeBoldSystemFont" color="0xFFFFFFFF" />
         <Label text="Shows photos from a shared Google Photos album." translation="[160,180]" color="0xA0A0A0FF" />
         <LabelList id="menu" translation="[160,280]" itemSize="[1600,80]" vertFocusAnimationStyle="floatingFocus">
             <ContentNode role="content">
@@ -19,7 +23,8 @@
                 <ContentNode title="Check album" />
             </ContentNode>
         </LabelList>
-        <Label id="status" translation="[160,660]" width="1600" wrap="true" color="0xE0E0E0FF" />
+        <Label id="status" translation="[160,640]" width="1600" wrap="true" color="0xE0E0E0FF" />
+        <Label id="hint" translation="[160,740]" width="1600" wrap="true" color="0xA0A0A0FF" />
         <Label translation="[160,880]" width="1600" wrap="true" color="0x808080FF"
             font="font:SmallSystemFont"
             text="To get a link: in Google Photos open the album, choose Share, then Create link. Tip: the Roku mobile app's keyboard lets you paste the link instead of typing it." />

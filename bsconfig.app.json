@@ -1,0 +1,12 @@
+{
+  "rootDir": ".",
+  "files": [
+    "source/**/*",
+    "components/**/*",
+    { "src": "targets/app/**/*", "dest": "" }
+  ],
+  "stagingDir": "out/app",
+  "outFile": "out/app.zip",
+  "createPackage": true,
+  "retainStagingDir": false
+}

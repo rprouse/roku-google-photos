@@ -3,8 +3,9 @@
   "private": true,
   "license": "MIT",
   "scripts": {
-    "build": "bsc",
-    "check": "bsc --createPackage=false"
+    "build": "npm run build:screensaver && npm run build:app",
+    "build:screensaver": "bsc --project bsconfig.screensaver.json",
+    "build:app": "bsc --project bsconfig.app.json"
   },
   "devDependencies": {
     "brighterscript": "0.73.8"

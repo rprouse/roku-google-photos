@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Screensaver scene: a non-interactive slideshow. -->
+<component name="SlideshowScene" extends="Scene">
+    <interface>
+        <field id="settings" type="assocarray" alias="slideshow.settings" />
+        <field id="savedSettings" type="assocarray" />
+    </interface>
+    <children>
+        <Slideshow id="slideshow" />
+    </children>
+</component>
